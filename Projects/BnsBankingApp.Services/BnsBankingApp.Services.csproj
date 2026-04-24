@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>BnsBankingApp.Services</RootNamespace>
+		<AssemblyName>BnsBankingApp.Services</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\BnsBankingApp.Models\BnsBankingApp.Models.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.Repositories\BnsBankingApp.Repositories.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.Utilities\BnsBankingApp.Utilities.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.ViewModels\BnsBankingApp.ViewModels.csproj" />
+	</ItemGroup>
+
+</Project>

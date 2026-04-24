@@ -1,0 +1,150 @@
+﻿@*
+    Dashboard View
+    ---------------
+    This is the main landing page for the admin panel.
+    It provides:
+    - System overview
+    - Quick action buttons
+    - Visual highlights of software packages
+*@
+
+@{
+    // Sets the page title shown in the layout
+    ViewData["Title"] = "Dashboard";
+}
+
+@* Main hero section container *@
+<div class="hero-shell">
+
+    @* Background decorative animated shapes *@
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+
+    <div class="row g-4 align-items-center">
+
+        @* ================= LEFT SIDE CONTENT ================= *@
+        <div class="col-lg-6">
+
+            @* Section label *@
+            <div class="text-muted small mb-2">ADMIN PANEL</div>
+
+            @* Main heading *@
+            <h1 class="display-6 fw-bold mb-2">
+                Enterprise Software Distribution
+            </h1>
+
+            @* Short system description *@
+            <p class="text-muted mb-4">
+                PrimeSoft Solutions manages licensed software packages.
+                Admin users can add, update, and manage inventory.
+            </p>
+
+            @* Quick action buttons *@
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="SoftwarePackages"
+                   asp-action="Create"
+                   class="btn btn-primary btn-lg">
+                    Add a Package
+                </a>
+
+                <a asp-controller="SoftwarePackages"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary btn-lg">
+                    View Packages
+                </a>
+            </div>
+
+            @* Small status cards section *@
+            <div class="mt-4">
+                <div class="row g-3">
+
+                    @* Security status *@
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-title">Security</div>
+                            <div class="stat-value">Licensed</div>
+                            <div class="stat-sub">Trusted vendors</div>
+                        </div>
+                    </div>
+
+                    @* Inventory status *@
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-title">Inventory</div>
+                            <div class="stat-value">Managed</div>
+                            <div class="stat-sub">Quantity tracking</div>
+                        </div>
+                    </div>
+
+                    @* Pricing status *@
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-title">Pricing</div>
+                            <div class="stat-value">Updated</div>
+                            <div class="stat-sub">Fast changes</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        @* ================= RIGHT SIDE SHOWCASE ================= *@
+        <div class="col-lg-6">
+
+            @* Featured packages display card *@
+            <div class="showcase-card">
+
+                @* Header section *@
+                <div class="showcase-header">
+                    <div>
+                        <div class="text-muted small">FEATURED PACKAGES</div>
+                        <div class="fw-semibold">What we offer</div>
+                    </div>
+
+                    @* Link to packages page *@
+                    <a asp-controller="SoftwarePackages"
+                       asp-action="Index"
+                       class="btn btn-sm btn-outline-primary">
+                        Browse
+                    </a>
+                </div>
+
+                @* Sample featured software tiles (static preview only) *@
+                <div class="showcase-grid">
+
+                    <div class="pkg-tile float-1">
+                        <div class="pkg-badge">Productivity</div>
+                        <div class="pkg-name">Microsoft 365</div>
+                        <div class="pkg-sub">Business Premium</div>
+                    </div>
+
+                    <div class="pkg-tile float-2">
+                        <div class="pkg-badge">Security</div>
+                        <div class="pkg-name">Endpoint</div>
+                        <div class="pkg-sub">Protection Suite</div>
+                    </div>
+
+                    <div class="pkg-tile float-3">
+                        <div class="pkg-badge">Design</div>
+                        <div class="pkg-name">Creative</div>
+                        <div class="pkg-sub">Suite Tools</div>
+                    </div>
+
+                    <div class="pkg-tile float-4">
+                        <div class="pkg-badge">Business</div>
+                        <div class="pkg-name">Accounting</div>
+                        <div class="pkg-sub">Pro Edition</div>
+                    </div>
+                </div>
+
+                @* Helpful tip for users *@
+                <div class="mt-3 text-muted small">
+                    Tip: Use the search bar on the Packages page to locate products quickly.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+﻿@*
+    About View
+    ----------
+    This page introduces PrimeSoft Solutions
+    and explains the purpose of the platform.
+*@
+
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<div class="hero-shell mb-4">
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="text-muted small mb-2">ABOUT PRIMESOFT SOLUTIONS</div>
+            <h1 class="display-6 fw-bold mb-3">Trusted Enterprise Software Distribution</h1>
+            <p class="text-muted mb-4">
+                PrimeSoft Solutions is a professional software distribution platform designed to manage
+                and present licensed software packages in a clean, modern, and business-focused environment.
+                The system allows administrators to maintain software records, track pricing and quantity,
+                and display software products with a professional web interface.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="SoftwarePackages" asp-action="Index" class="btn btn-primary">
+                    View Packages
+                </a>
+                <a asp-controller="SoftwarePackages" asp-action="Create" class="btn btn-outline-secondary">
+                    Add Package
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="showcase-card">
+                <div class="text-muted small mb-2">OUR FOCUS</div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="stat-card">
+                            <div class="stat-title">Professional Design</div>
+                            <div class="stat-sub">
+                                A modern enterprise interface built with ASP.NET Core MVC and Bootstrap.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="stat-card">
+                            <div class="stat-title">Efficient Management</div>
+                            <div class="stat-sub">
+                                Administrators can create, update, search, and manage software packages easily.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="stat-card">
+                            <div class="stat-title">Reliable Architecture</div>
+                            <div class="stat-sub">
+                                The application uses layered architecture with Models, Repositories, Services,
+                                ViewModels, Utilities, and Web components.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100" style="border-radius:18px;">
+            <div class="card-body p-4">
+                <div class="text-muted small mb-2">MISSION</div>
+                <h5 class="fw-semibold">What We Aim To Do</h5>
+                <p class="text-muted mb-0">
+                    To provide a professional platform for managing and presenting licensed software
+                    solutions for businesses and professionals.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100" style="border-radius:18px;">
+            <div class="card-body p-4">
+                <div class="text-muted small mb-2">VISION</div>
+                <h5 class="fw-semibold">Where We Are Going</h5>
+                <p class="text-muted mb-0">
+                    To become a trusted name in enterprise software distribution through strong design,
+                    clean architecture, and dependable management tools.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100" style="border-radius:18px;">
+            <div class="card-body p-4">
+                <div class="text-muted small mb-2">VALUE</div>
+                <h5 class="fw-semibold">What We Deliver</h5>
+                <p class="text-muted mb-0">
+                    Secure, structured, and user-friendly software package management with a polished
+                    enterprise look and feel.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

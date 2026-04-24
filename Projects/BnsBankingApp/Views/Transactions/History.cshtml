@@ -1,0 +1,93 @@
+﻿@model IEnumerable<BnsBankingApp.Models.BankTransaction>
+
+@{
+    ViewData["Title"] = "Transaction History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Transaction History</h2>
+            <p class="text-muted mb-0">Account activity for @ViewBag.CustomerName (@ViewBag.AccountNumber)</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Deposit" asp-route-customerId="@ViewBag.CustomerId" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-plus-circle me-2"></i>Deposit
+            </a>
+            <a asp-action="Withdraw" asp-route-customerId="@ViewBag.CustomerId" class="btn btn-warning rounded-pill px-4 text-dark fw-semibold">
+                <i class="bi bi-dash-circle me-2"></i>Withdraw
+            </a>
+            <a asp-controller="Customers" asp-action="Details" asp-route-id="@ViewBag.CustomerId"
+               class="btn btn-outline-secondary rounded-pill px-4">
+                Back to Customer
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm rounded-4">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="text-muted mb-2">Available Balance</div>
+                    <div class="fs-2 fw-bold text-success">$@(((decimal)ViewBag.AvailableBalance).ToString("N2"))</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance Before</th>
+                            <th>Balance After</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">No transactions found.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var txn in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@txn.TransactionReference</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                                            @txn.TransactionType
+                                        </span>
+                                    </td>
+                                    <td class="fw-semibold">$@txn.Amount.ToString("N2")</td>
+                                    <td>$@txn.BalanceBefore.ToString("N2")</td>
+                                    <td class="fw-bold text-success">$@txn.BalanceAfter.ToString("N2")</td>
+                                    <td>@txn.Description</td>
+                                    <td>@txn.CreatedAt.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

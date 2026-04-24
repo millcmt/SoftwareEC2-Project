@@ -1,0 +1,132 @@
+﻿@*
+    Index View - Software Packages
+    --------------------------------
+    This page displays all software packages.
+    It includes:
+    - Search functionality
+    - Table listing all records
+    - Edit, Details, and Delete actions
+*@
+
+@model IEnumerable<PrimeSoftSolutions.Models.SoftwarePackage>
+
+@{
+    // Sets page title
+    ViewData["Title"] = "Software Packages";
+}
+
+@* ================= HEADER SECTION ================= *@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <div class="text-muted small">Inventory</div>
+        <h5 class="mb-0 fw-semibold">Manage Software Packages</h5>
+    </div>
+
+    @* Button to create new package *@
+    <a asp-action="Create" class="btn btn-primary">+ Add Package</a>
+</div>
+
+@* ================= SEARCH FORM ================= *@
+<form method="get" asp-action="Index" class="row g-2 align-items-center mb-3">
+    <div class="col-md-6">
+        <div class="input-group">
+            <span class="input-group-text">Search</span>
+
+            @* Search by Brand or Model *@
+            <input name="search"
+                   value="@(ViewData["Search"] ?? "")"
+                   class="form-control"
+                   placeholder="Search by brand or model (e.g. Microsoft, 365, Adobe)" />
+        </div>
+    </div>
+
+    <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+        <button class="btn btn-outline-primary" type="submit">Find</button>
+
+        @* Clears search filter *@
+        <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+    </div>
+</form>
+
+@* ================= EMPTY STATE ================= *@
+@if (!Model.Any())
+{
+    @* Shows message if no records exist *@
+    <div class="alert alert-info border-0 shadow-sm" style="border-radius:16px;">
+        No software packages found. Add your first package to get started.
+    </div>
+}
+else
+{
+    @* ================= DATA TABLE ================= *@
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+
+            <thead class="table-light">
+                <tr>
+                    <th style="width:100px;">Image</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Manufacture Date</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @* Loop through all software packages *@
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @* Displays package image.
+                               Uses placeholder if image path is empty or invalid. *@
+                            <img src="@Url.Content(
+                                                                     string.IsNullOrWhiteSpace(item.Image)
+                                                                     ? "~/images/software/placeholder.png"
+                                                                     : item.Image)"
+                         class="rounded border bg-light"
+                         style="width:70px; height:50px; object-fit:cover;"
+                         alt="@item.Model"
+                         onerror="this.onerror=null;
+                                          this.src='@Url.Content("~/images/software/placeholder.png")';" />
+                </td>
+
+                        @* Display basic package information *@
+                        <td>@item.Brand</td>
+                        <td class="fw-semibold">@item.Model</td>
+                        <td>@item.ManufactureDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("C")</td>
+
+                        @* Action buttons *@
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-secondary">
+                                    Details
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-danger">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+                        }
+            </tbody>
+        </table>
+    </div>
+}

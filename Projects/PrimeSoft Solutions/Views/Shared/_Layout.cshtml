@@ -1,0 +1,361 @@
+﻿@*
+    _Layout.cshtml
+    --------------
+    Shared layout used by all pages.
+    Includes:
+    - Top navbar (global navigation)
+    - Sidebar (admin menu + quick actions)
+    - Main content area (@RenderBody)
+*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @* Basic page settings *@
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @* Dynamic page title *@
+    <title>@ViewData["Title"] - PrimeSoft Solutions</title>
+
+    @* Bootstrap CSS *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    @* Custom site styling (includes sidebar styles + animations) *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    @* Icons used in sidebar and buttons *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    @* =========================
+       TOP NAVIGATION BAR
+       ========================= *@
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6L54 18V46L32 58L10 46V18L32 6Z" stroke="currentColor" stroke-width="4" />
+                            <path d="M22 34C24 42 30 46 38 44" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                            <path d="M22 22H42" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span class="fw-bold">PrimeSoft <span class="text-info">Solutions</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="topNav">
+                    <ul class="navbar-nav me-auto">
+
+                        @* Guest links *@
+                        @if (User.Identity != null && !User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                        }
+
+                        @* Admin links *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="AdminDashboard">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="SoftwarePackages" asp-action="Index">Packages</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Users" asp-action="Index">Users</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                        }
+
+                        @* Customer links *@
+                        @if (User.IsInRole("Customer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="CustomerDashboard">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Store" asp-action="Index">Store</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" asp-controller="Cart" asp-action="Index">
+                                    <i class="bi bi-cart3 me-1"></i> Cart
+                                    @if (ViewBag.CartCount != null && (int)ViewBag.CartCount > 0)
+                                    {
+                                        <span class="cart-count-badge">@ViewBag.CartCount</span>
+                                    }
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex gap-2 align-items-center">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <span class="text-light small me-2">@User.Identity.Name</span>
+                            <a class="btn btn-outline-light" asp-controller="Account" asp-action="Logout">
+                                Logout
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-light" asp-controller="Account" asp-action="Login">
+                                Login
+                            </a>
+                            <a class="btn btn-info" asp-controller="Account" asp-action="Register">
+                                Register
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @* =========================
+       PAGE LAYOUT: SIDEBAR + MAIN
+       ========================= *@
+    <div class="container-fluid">
+        <div class="row">
+
+            @* Used to highlight the current menu item *@
+            @{
+                var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+                var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+                string IsActive(string c, string a = "Index")
+                => (controller == c && action == a) ? "active" : "";
+            }
+
+            @* =========================
+               SIDEBAR (ADMIN MENU/CUSTOMER/STORE)
+               ========================= *@
+            @if (User.IsInRole("Admin"))
+            {
+                <aside class="col-12 col-md-3 col-lg-2 sidebar p-3">
+                    <div class="side-brand">
+                        <div class="side-brand-badge">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                        </div>
+                        <div>
+                            <div class="side-brand-name">PrimeSoft</div>
+                            <div class="side-brand-sub">Solutions Admin</div>
+                        </div>
+                        <div class="side-pulse"></div>
+                    </div>
+
+                    <div class="side-section-title">ADMIN MENU</div>
+
+                    <div class="nav flex-column side-nav">
+                        <a class="side-link @IsActive("Home", "AdminDashboard")"
+                           asp-controller="Home" asp-action="AdminDashboard">
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a class="side-link @IsActive("SoftwarePackages", "Index")"
+                           asp-controller="SoftwarePackages" asp-action="Index">
+                            <i class="bi bi-box-seam"></i>
+                            <span>Software Packages</span>
+                        </a>
+
+                        <a class="side-link @IsActive("SoftwarePackages", "Create")"
+                           asp-controller="SoftwarePackages" asp-action="Create">
+                            <i class="bi bi-folder-plus"></i>
+                            <span>Add Package</span>
+                        </a>
+
+                        <a class="side-link @IsActive("Users", "Index")"
+                           asp-controller="Users" asp-action="Index">
+                            <i class="bi bi-people-fill"></i>
+                            <span>Users</span>
+                        </a>
+
+                        <a class="side-link @IsActive("Users", "Create")"
+                           asp-controller="Users" asp-action="Create">
+                            <i class="bi bi-person-plus-fill"></i>
+                            <span>Add User</span>
+                        </a>
+                    </div>
+
+                    <div class="side-section-title mt-4">QUICK ACTIONS</div>
+                    <div class="side-quick">
+                        <a class="btn btn-primary w-100 mb-2"
+                           asp-controller="SoftwarePackages" asp-action="Create">
+                            <i class="bi bi-plus-lg me-1"></i> Add Package
+                        </a>
+
+                        <a class="btn btn-outline-secondary w-100 mb-2"
+                           asp-controller="Users" asp-action="Create">
+                            <i class="bi bi-person-plus me-1"></i> Add User
+                        </a>
+
+                        <a class="btn btn-outline-secondary w-100"
+                           asp-controller="Users" asp-action="Index">
+                            <i class="bi bi-funnel me-1"></i> Manage Users
+                        </a>
+                    </div>
+
+                    <div class="side-status mt-4">
+                        <div class="side-status-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div>
+                            <div class="side-status-title">System Status</div>
+                            <div class="side-status-sub">Secure • Licensed • Ready</div>
+                        </div>
+                        <div class="side-status-glow"></div>
+                    </div>
+
+                    <div class="mt-4 small text-muted">
+                        PrimeSoft Solutions © @DateTime.Now.Year
+                    </div>
+                </aside>
+            }
+            else if (User.IsInRole("Customer"))
+            {
+                <aside class="col-12 col-md-3 col-lg-2 sidebar p-3">
+                    <div class="side-brand">
+                        <div class="side-brand-badge">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+                        <div>
+                            <div class="side-brand-name">PrimeSoft</div>
+                            <div class="side-brand-sub">Customer Access</div>
+                        </div>
+                        <div class="side-pulse"></div>
+                    </div>
+
+                    <div class="side-section-title">CUSTOMER MENU</div>
+
+                    <div class="nav flex-column side-nav">
+                        <a class="side-link @IsActive("Home", "CustomerDashboard")" asp-controller="Home" asp-action="CustomerDashboard">
+                            <i class="bi bi-house-door-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a class="side-link @IsActive("Store", "Index")" asp-controller="Store" asp-action="Index">
+                            <i class="bi bi-shop-window"></i>
+                            <span>Store</span>
+                        </a>
+
+                        <a class="side-link @IsActive("Cart", "Index")" asp-controller="Cart" asp-action="Index">
+                            <i class="bi bi-cart3"></i>
+                            <span>Cart</span>
+
+                            @if (ViewBag.CartCount != null && (int)ViewBag.CartCount > 0)
+                            {
+                                <span class="side-cart-badge">@ViewBag.CartCount</span>
+                            }
+                        </a>
+
+                        <a class="side-link @IsActive("PaymentMethod", "Index")" asp-controller="PaymentMethod" asp-action="Index">
+                            <i class="bi bi-credit-card-2-front-fill"></i>
+                            <span>Payment Methods</span>
+                        </a>
+
+                        <a class="side-link @IsActive("ShippingAddress", "Index")" asp-controller="ShippingAddress" asp-action="Index">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>My Addresses</span>
+                        </a>
+
+                        <a class="side-link @IsActive("Orders", "Index")" asp-controller="Orders" asp-action="Index">
+                            <i class="bi bi-bag-check-fill"></i>
+                            <span>My Orders</span>
+                        </a>
+                    </div>
+
+                    <div class="side-section-title mt-4">QUICK ACTIONS</div>
+                    <div class="side-quick">
+                        <a class="btn btn-primary w-100 mb-2" asp-controller="Store" asp-action="Index">
+                            <i class="bi bi-bag-check me-1"></i> Browse Software
+                        </a>
+
+                        <a class="btn btn-outline-secondary w-100 mb-2" asp-controller="Cart" asp-action="Index">
+                            <i class="bi bi-cart-check me-1"></i> View Cart
+                        </a>
+
+                        <a class="btn btn-outline-secondary w-100" asp-controller="Orders" asp-action="Index">
+                            <i class="bi bi-clock-history me-1"></i> Order History
+                        </a>
+                    </div>
+
+                    <div class="side-status mt-4">
+                        <div class="side-status-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div>
+                            <div class="side-status-title">Customer Access</div>
+                            <div class="side-status-sub">Cart • Checkout • Orders</div>
+                        </div>
+                        <div class="side-status-glow"></div>
+                    </div>
+
+                    <div class="mt-4 small text-muted">
+                        PrimeSoft Solutions © @DateTime.Now.Year
+                    </div>
+                </aside>
+            }
+            
+            @* =========================
+               MAIN CONTENT AREA
+               ========================= *@
+            <main class="@(User.Identity != null && User.Identity.IsAuthenticated ? "col-12 col-md-9 col-lg-10 p-4 main-area" : "col-12 p-4 main-area")">
+                @* Page header section *@
+                <div class="mb-3">
+                    <h3 class="mb-0 fw-semibold">@ViewData["Title"]</h3>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="text-muted small">Enterprise Software Distribution Admin</div>
+                    }
+                    else if (User.IsInRole("Customer"))
+                    {
+                        <div class="text-muted small">Customer Shopping Experience</div>
+                    }
+                </div>
+
+                @* Card container for each page body *@
+                <div class="card shadow-sm border-0 content-card">
+                    <div class="card-body">
+                        @* Individual view content loads here *@
+                        @RenderBody()
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    @* Bootstrap JavaScript *@
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @* Optional scripts section for page-specific JS *@
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

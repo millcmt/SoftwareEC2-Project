@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>aspnet-BnsBankingApp-2ed24250-8656-4fd4-9540-b9dc058ddf6d</UserSecretsId>
+		<RootNamespace>BnsBankingApp.Web</RootNamespace>
+		<AssemblyName>BnsBankingApp.Web</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.25" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.25" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.25" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.25" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.25">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\BnsBankingApp.Models\BnsBankingApp.Models.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.Repositories\BnsBankingApp.Repositories.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.Services\BnsBankingApp.Services.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.Utilities\BnsBankingApp.Utilities.csproj" />
+		<ProjectReference Include="..\BnsBankingApp.ViewModels\BnsBankingApp.ViewModels.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,101 @@
+﻿@model PrimeSoftSolutions.ViewModels.PaymentMethodViewModel
+
+@{
+    ViewData["Title"] = "Edit Payment Method";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold mb-2">Edit Payment Method</h2>
+                    <p class="text-muted mb-4">For security, please re-enter the card number and CVV to validate this payment method again.</p>
+
+                    <form asp-action="Edit" method="post">
+                        <input asp-for="Id" type="hidden" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PaymentType" class="form-label"></label>
+                                <select asp-for="PaymentType" class="form-select">
+                                    <option value="Card">Card</option>
+                                </select>
+                                <span asp-validation-for="PaymentType" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Provider" class="form-label"></label>
+                                <select asp-for="Provider" class="form-select">
+                                    <option value="">Select Provider</option>
+                                    <option value="Visa">Visa</option>
+                                    <option value="Mastercard">Mastercard</option>
+                                </select>
+                                <span asp-validation-for="Provider" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CardHolderName" class="form-label"></label>
+                                <input asp-for="CardHolderName" class="form-control" />
+                                <span asp-validation-for="CardHolderName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CardNumber" class="form-label"></label>
+                                <input asp-for="CardNumber" class="form-control" placeholder="Re-enter full card number" />
+                                <span asp-validation-for="CardNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="ExpiryMonth" class="form-label"></label>
+                                <input asp-for="ExpiryMonth" class="form-control" />
+                                <span asp-validation-for="ExpiryMonth" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="ExpiryYear" class="form-label"></label>
+                                <input asp-for="ExpiryYear" class="form-control" />
+                                <span asp-validation-for="ExpiryYear" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="CVV" class="form-label"></label>
+                                <input asp-for="CVV" class="form-control" placeholder="Re-enter CVV" />
+                                <span asp-validation-for="CVV" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 d-flex align-items-end">
+                                <div class="form-check mb-2">
+                                    <input asp-for="IsDefault" class="form-check-input" />
+                                    <label asp-for="IsDefault" class="form-check-label"></label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="BillingEmail" class="form-label"></label>
+                                <input asp-for="BillingEmail" class="form-control" />
+                                <span asp-validation-for="BillingEmail" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="BillingPhoneNumber" class="form-label"></label>
+                                <input asp-for="BillingPhoneNumber" class="form-control" />
+                                <span asp-validation-for="BillingPhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Re-Validate & Update</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,183 @@
+﻿@model PrimeSoftSolutions.ViewModels.CartPageViewModel
+
+@{
+    ViewData["Title"] = "My Cart";
+
+    var activeItems = Model.CartItems.ToList();
+    var savedItems = Model.SavedItems.ToList();
+    decimal cartTotal = Model.Subtotal;
+}
+
+<div class="cart-page">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-0">My Cart</h2>
+        </div>
+
+        <div class="cart-summary-pill">
+            <i class="bi bi-cart3 me-2"></i>
+            @Model.TotalItems item(s)
+        </div>
+    </div>
+
+    @if (!activeItems.Any() && !savedItems.Any())
+    {
+        <div class="cart-empty-state">
+            <div class="cart-empty-icon">
+                <i class="bi bi-cart-x"></i>
+            </div>
+            <h4 class="fw-bold">Your cart is empty</h4>
+            <p class="text-muted mb-4">
+                Browse software packages and add items to your cart to get started.
+            </p>
+            <a asp-controller="Store" asp-action="Index" class="btn btn-primary px-4">
+                Browse Software
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+                <div class="cart-section-card">
+                    <div class="cart-section-header">
+                        <h5 class="fw-semibold mb-0">Cart Items</h5>
+                    </div>
+
+                    @if (!activeItems.Any())
+                    {
+                        <div class="p-4 text-muted">No active items in cart.</div>
+                    }
+                    else
+                    {
+                        @foreach (var item in activeItems)
+                        {
+                            var lineTotal = (item.SoftwarePackage?.Price ?? 0) * item.Quantity;
+
+                            <div class="cart-item-row">
+                                <div class="cart-item-image-wrap">
+                                    <img src="@Url.Content(string.IsNullOrWhiteSpace(item.SoftwarePackage?.Image)
+                                                                                          ? "~/images/software/placeholder.png"
+                                                                                          : item.SoftwarePackage!.Image)"
+                             class="cart-item-image"
+                             alt="@item.SoftwarePackage?.Model"
+                             onerror="this.onerror=null;this.src='@Url.Content("~/images/software/placeholder.png")';" />
+                    </div>
+
+                                <div class="cart-item-info">
+                                    <div class="text-muted small">@item.SoftwarePackage?.Brand</div>
+                                    <h5 class="fw-semibold mb-1">@item.SoftwarePackage?.Model</h5>
+                                    <div class="cart-price">@((item.SoftwarePackage?.Price ?? 0).ToString("C")) each</div>
+                                    <div class="cart-line-total mt-1">Line Total: @lineTotal.ToString("C")</div>
+                                </div>
+
+                                <div class="cart-item-actions">
+                                    <div class="qty-box">
+                                        <a asp-action="Decrease" asp-route-id="@item.Id" class="qty-btn qty-minus">
+                                            <i class="bi bi-dash"></i>
+                                        </a>
+
+                                        <span class="qty-value">@item.Quantity</span>
+
+                                        <a asp-action="Increase" asp-route-id="@item.Id" class="qty-btn qty-plus">
+                                            <i class="bi bi-plus"></i>
+                                        </a>
+                                    </div>
+
+                                    <div class="cart-action-links">
+                                        <a asp-action="SaveForLater" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">
+                                            Save for Later
+                                        </a>
+                                        <a asp-action="Remove" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                            Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                                }
+                    }
+                </div>
+
+                @if (savedItems.Any())
+                {
+                    <div class="cart-section-card mt-4">
+                        <div class="cart-section-header">
+                            <h5 class="fw-semibold mb-0">Saved for Later</h5>
+                        </div>
+
+                        @foreach (var item in savedItems)
+                        {
+                            <div class="cart-item-row">
+                                <div class="cart-item-image-wrap">
+                                    <img src="@Url.Content(string.IsNullOrWhiteSpace(item.SoftwarePackage?.Image)
+                                                                                          ? "~/images/software/placeholder.png"
+                                                                                          : item.SoftwarePackage!.Image)"
+                             class="cart-item-image"
+                             alt="@item.SoftwarePackage?.Model"
+                             onerror="this.onerror=null;this.src='@Url.Content("~/images/software/placeholder.png")';" />
+                    </div>
+
+                                <div class="cart-item-info">
+                                    <div class="text-muted small">@item.SoftwarePackage?.Brand</div>
+                                    <h5 class="fw-semibold mb-1">@item.SoftwarePackage?.Model</h5>
+                                    <div class="cart-price">@((item.SoftwarePackage?.Price ?? 0).ToString("C"))</div>
+                                </div>
+
+                                <div class="cart-item-actions">
+                                    <div class="cart-action-links">
+                                        <a asp-action="MoveToCart" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                            Move to Cart
+                                        </a>
+                                        <a asp-action="Remove" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                            Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                                }
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cart-summary-card">
+                    <div class="cart-summary-title">Order Summary</div>
+
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <span>@Model.TotalItems</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>@cartTotal.ToString("C")</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <hr />
+
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span>@cartTotal.ToString("C")</span>
+                    </div>
+
+                    <div class="mt-4 d-grid gap-2">
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-primary">
+                            Proceed to Checkout
+                        </a>
+                        <a asp-controller="Store" asp-action="Index" class="btn btn-outline-secondary">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>

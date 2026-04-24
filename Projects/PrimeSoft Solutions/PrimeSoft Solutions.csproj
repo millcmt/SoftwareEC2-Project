@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PrimeSoft_Solutions</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrimeSoftSolutions.Models\PrimeSoftSolutions.Models.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.Repositories\PrimeSoftSolutions.Repositories.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.Services\PrimeSoftSolutions.Services.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.Utilities\PrimeSoftSolutions.Utilities.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.ViewModels\PrimeSoftSolutions.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

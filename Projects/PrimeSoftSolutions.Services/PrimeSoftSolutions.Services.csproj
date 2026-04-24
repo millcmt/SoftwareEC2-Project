@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrimeSoftSolutions.Models\PrimeSoftSolutions.Models.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.Repositories\PrimeSoftSolutions.Repositories.csproj" />
+    <ProjectReference Include="..\PrimeSoftSolutions.ViewModels\PrimeSoftSolutions.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

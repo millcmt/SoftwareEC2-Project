@@ -1,0 +1,205 @@
+﻿@model BnsBankingApp.ViewModels.CustomerDetailsViewModel
+
+@{
+    ViewData["Title"] = "Customer Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Customer Details</h2>
+            <p class="text-muted mb-0">Account profile, cards, balances, and recent activity.</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-arrow-left me-2"></i>Back to Customers
+        </a>
+        <a asp-controller="Transactions" asp-action="Deposit" asp-route-customerId="@Model.Customer.Id"
+           class="btn btn-primary rounded-pill px-4">
+            <i class="bi bi-plus-circle me-2"></i>Deposit
+        </a>
+
+        <a asp-controller="Transactions" asp-action="Withdraw" asp-route-customerId="@Model.Customer.Id"
+           class="btn btn-warning rounded-pill px-4 text-dark fw-semibold">
+            <i class="bi bi-dash-circle me-2"></i>Withdraw
+        </a>
+
+        <a asp-controller="Transactions" asp-action="History" asp-route-customerId="@Model.Customer.Id"
+           class="btn btn-outline-primary rounded-pill px-4">
+            <i class="bi bi-clock-history me-2"></i>History
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-xl-4">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4 text-center">
+                    <div class="details-avatar mx-auto mb-3">
+                        @Model.Customer.FullName.Substring(0, 1).ToUpper()
+                    </div>
+                    <h3 class="fw-bold mb-1">@Model.Customer.FullName</h3>
+                    <p class="text-muted mb-3">@Model.Customer.Address</p>
+
+                    <div class="d-flex justify-content-center flex-wrap gap-2">
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">@Model.Customer.AccountType</span>
+                        <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Account Summary</h5>
+
+                    <div class="summary-row">
+                        <span class="text-muted">Account Number</span>
+                        <span class="fw-semibold">@Model.Customer.AccountNumber</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Balance</span>
+                        <span class="fw-semibold">$@Model.Customer.Balance.ToString("N2")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Available Balance</span>
+                        <span class="fw-bold text-success">$@Model.Customer.AvailableBalance.ToString("N2")</span>
+                    </div>
+                    <div class="summary-row mb-0">
+                        <span class="text-muted">Opened</span>
+                        <span class="fw-semibold">@Model.Customer.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Issued Cards</h5>
+
+                    @if (!Model.Cards.Any())
+                    {
+                        <p class="text-muted mb-0">No cards issued.</p>
+                    }
+                    else
+                    {
+                        @foreach (var card in Model.Cards)
+                        {
+                            <div class="bank-card-ui mb-3">
+                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                    <div class="small text-white-50">BNS Debit Card</div>
+                                    <i class="bi bi-credit-card-2-front-fill text-white"></i>
+                                </div>
+
+                                <div class="card-number">**** **** @card.LastFourDigits</div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <div>
+                                        <div class="small text-white-50">Expires</div>
+                                        <div class="fw-semibold text-white">@card.ExpiryMonthYear</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="small text-white-50">Status</div>
+                                        <div class="fw-semibold text-white">@(card.IsActive ? "Active" : "Inactive")</div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Recent Transactions</h4>
+                            <p class="text-muted mb-0">Latest account activity for this customer</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Before</th>
+                                    <th>After</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!Model.RecentTransactions.Any())
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted">
+                                            No transactions found.
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var txn in Model.RecentTransactions)
+                                    {
+                                        <tr>
+                                            <td class="fw-semibold">@txn.TransactionReference</td>
+                                            <td>
+                                                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                                                    @txn.TransactionType
+                                                </span>
+                                            </td>
+                                            <td class="fw-semibold">$@txn.Amount.ToString("N2")</td>
+                                            <td>$@txn.BalanceBefore.ToString("N2")</td>
+                                            <td class="fw-bold text-success">$@txn.BalanceAfter.ToString("N2")</td>
+                                            <td>@txn.CreatedAt.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .details-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1f5fd1, #4c86f0);
+        color: white;
+        font-size: 2rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #eef2f7;
+    }
+
+    .bank-card-ui {
+        background: linear-gradient(135deg, #0d2f73, #2054bb);
+        border-radius: 22px;
+        padding: 1.4rem;
+        box-shadow: 0 15px 30px rgba(19, 53, 122, 0.18);
+    }
+
+    .card-number {
+        font-size: 1.3rem;
+        letter-spacing: 0.15rem;
+        color: white;
+        font-weight: 700;
+    }
+</style>

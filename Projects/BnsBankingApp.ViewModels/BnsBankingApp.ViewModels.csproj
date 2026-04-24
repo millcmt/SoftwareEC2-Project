@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>BnsBankingApp.ViewModels</RootNamespace>
+		<AssemblyName>BnsBankingApp.ViewModels</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\BnsBankingApp.Models\BnsBankingApp.Models.csproj" />
+	</ItemGroup>
+
+</Project>

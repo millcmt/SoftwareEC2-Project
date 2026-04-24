@@ -1,0 +1,498 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- HERO / PAGE HEADER -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 dashboard-hero">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill px-3 py-2 mb-3 hero-badge">BNS Digital Banking</span>
+                    <h1 class="fw-bold text-white mb-2">Welcome back, Administrator</h1>
+                    <p class="text-white-50 mb-4 fs-5">
+                        Here is an overview of today’s banking activity, customer account movement,
+                        card activity, and operational alerts across the portal.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/Customers" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-people-fill me-2"></i>View Customers
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-arrow-left-right me-2"></i>Review Transactions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <div class="glass-panel p-4 rounded-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="hero-icon-box me-3">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50 small">System Status</div>
+                                <div class="text-white fw-bold fs-3">Online</div>
+                            </div>
+                        </div>
+
+                        <p class="text-white-50 mb-0">
+                            All core services are active. Deposits, withdrawals, account lookup,
+                            and customer onboarding are available.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUMMARY METRICS -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 metric-card">
+                <div class="card-body p-4">
+                    <div class="metric-icon bg-soft-blue">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <div class="metric-label">Total Customer Deposits</div>
+                    <div class="metric-value">$12,486,520.00</div>
+                    <div class="metric-subtext text-success">
+                        <i class="bi bi-arrow-up-right"></i> +4.8% from yesterday
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 metric-card">
+                <div class="card-body p-4">
+                    <div class="metric-icon bg-soft-green">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="metric-label">Today’s Deposits</div>
+                    <div class="metric-value">$284,350.00</div>
+                    <div class="metric-subtext text-success">
+                        <i class="bi bi-arrow-up-right"></i> 126 completed transactions
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 metric-card">
+                <div class="card-body p-4">
+                    <div class="metric-icon bg-soft-orange">
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+                    <div class="metric-label">Today’s Withdrawals</div>
+                    <div class="metric-value">$197,820.00</div>
+                    <div class="metric-subtext text-warning">
+                        <i class="bi bi-exclamation-circle"></i> 18 pending approvals
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 metric-card">
+                <div class="card-body p-4">
+                    <div class="metric-icon bg-soft-purple">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <div class="metric-label">Fraud / Security Alerts</div>
+                    <div class="metric-value">03</div>
+                    <div class="metric-subtext text-danger">
+                        <i class="bi bi-shield-exclamation"></i> Requires immediate review
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT ROW -->
+    <div class="row g-4">
+
+        <!-- ACCOUNT OVERVIEW -->
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h3 class="fw-bold mb-1">Banking Overview</h3>
+                            <p class="text-muted mb-0">Snapshot of live banking performance</p>
+                        </div>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">Updated 2 mins ago</span>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="overview-box">
+                                <div class="small text-muted mb-1">Active Customers</div>
+                                <div class="fs-2 fw-bold text-dark">2,845</div>
+                                <div class="small text-success">+28 new customers this week</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="overview-box">
+                                <div class="small text-muted mb-1">Open Accounts</div>
+                                <div class="fs-2 fw-bold text-dark">4,392</div>
+                                <div class="small text-primary">Savings, Current, and Business</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="overview-box">
+                                <div class="small text-muted mb-1">Loans in Repayment</div>
+                                <div class="fs-2 fw-bold text-dark">$3,914,700</div>
+                                <div class="small text-muted">Mortgage, vehicle, and personal loans</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="overview-box">
+                                <div class="small text-muted mb-1">Cards Active</div>
+                                <div class="fs-2 fw-bold text-dark">1,126</div>
+                                <div class="small text-muted">Debit and credit cards currently in circulation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h3 class="fw-bold mb-1">Recent Transactions</h3>
+                            <p class="text-muted mb-0">Latest customer activity across the bank</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary rounded-pill px-3">View All</a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Customer</th>
+                                    <th>Type</th>
+                                    <th>Account</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#TXN-24001</td>
+                                    <td>Melissa Grant</td>
+                                    <td><span class="badge bg-success-subtle text-success">Deposit</span></td>
+                                    <td>Savings ****2198</td>
+                                    <td class="fw-semibold">$2,500.00</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TXN-24002</td>
+                                    <td>David Thomas</td>
+                                    <td><span class="badge bg-warning-subtle text-warning">Withdrawal</span></td>
+                                    <td>Current ****4731</td>
+                                    <td class="fw-semibold">$850.00</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TXN-24003</td>
+                                    <td>Olivia Brown</td>
+                                    <td><span class="badge bg-primary-subtle text-primary">Transfer</span></td>
+                                    <td>Savings ****8612</td>
+                                    <td class="fw-semibold">$1,240.00</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TXN-24004</td>
+                                    <td>Michael Reid</td>
+                                    <td><span class="badge bg-danger-subtle text-danger">Card Payment</span></td>
+                                    <td>Debit ****1524</td>
+                                    <td class="fw-semibold">$320.75</td>
+                                    <td><span class="badge bg-danger">Flagged</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TXN-24005</td>
+                                    <td>Sophia Williams</td>
+                                    <td><span class="badge bg-info-subtle text-info">Bill Payment</span></td>
+                                    <td>Current ****9980</td>
+                                    <td class="fw-semibold">$145.99</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR CONTENT -->
+        <div class="col-xl-4">
+
+            <!-- QUICK ACTIONS -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Quick Actions</h4>
+                    <div class="d-grid gap-3">
+                        <a href="/Customers/Create" class="btn btn-primary rounded-pill py-3">
+                            <i class="bi bi-person-plus-fill me-2"></i>Create Customer
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-pill py-3">
+                            <i class="bi bi-bank me-2"></i>Open New Account
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-pill py-3">
+                            <i class="bi bi-credit-card-2-front me-2"></i>Issue New Card
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-pill py-3">
+                            <i class="bi bi-arrow-left-right me-2"></i>Process Transfer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERTS -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Operational Alerts</h4>
+
+                    <div class="alert-list-item">
+                        <div class="alert-icon danger">
+                            <i class="bi bi-shield-exclamation"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">Suspicious card attempt</div>
+                            <div class="text-muted small">Debit card ending 1524 flagged for review.</div>
+                        </div>
+                    </div>
+
+                    <div class="alert-list-item">
+                        <div class="alert-icon warning">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">Pending teller approval</div>
+                            <div class="text-muted small">18 withdrawal requests waiting for processing.</div>
+                        </div>
+                    </div>
+
+                    <div class="alert-list-item mb-0">
+                        <div class="alert-icon success">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">System backup completed</div>
+                            <div class="text-muted small">Daily backup ran successfully at 2:00 AM.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEDULED PAYMENTS -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Scheduled Payments</h4>
+
+                    <div class="schedule-item">
+                        <div>
+                            <div class="fw-semibold">Mortgage Collection Batch</div>
+                            <div class="text-muted small">Due today - 4:00 PM</div>
+                        </div>
+                        <span class="badge bg-light text-dark border">Upcoming</span>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div>
+                            <div class="fw-semibold">Utility Bill Processing</div>
+                            <div class="text-muted small">Tomorrow - 9:00 AM</div>
+                        </div>
+                        <span class="badge bg-light text-dark border">Queued</span>
+                    </div>
+
+                    <div class="schedule-item mb-0">
+                        <div>
+                            <div class="fw-semibold">Loan Repayment Sweep</div>
+                            <div class="text-muted small">Tomorrow - 6:00 PM</div>
+                        </div>
+                        <span class="badge bg-light text-dark border">Scheduled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH PERFORMANCE -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Branch Performance</h4>
+
+                    <div class="branch-row">
+                        <span>Kingston Branch</span>
+                        <span class="fw-semibold">$96,420</span>
+                    </div>
+                    <div class="branch-row">
+                        <span>Montego Bay Branch</span>
+                        <span class="fw-semibold">$73,850</span>
+                    </div>
+                    <div class="branch-row">
+                        <span>Spanish Town Branch</span>
+                        <span class="fw-semibold">$51,240</span>
+                    </div>
+                    <div class="branch-row mb-0">
+                        <span>Mandeville Branch</span>
+                        <span class="fw-semibold">$38,670</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-hero {
+        background: linear-gradient(135deg, #173f93 0%, #2454bb 55%, #3d73dd 100%);
+        overflow: hidden;
+    }
+
+    .hero-badge {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.15);
+        font-weight: 600;
+    }
+
+    .glass-panel {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.12);
+        backdrop-filter: blur(8px);
+        color: white;
+    }
+
+    .hero-icon-box {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.18);
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .metric-card {
+        transition: all 0.25s ease;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .metric-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .metric-label {
+        color: #6c757d;
+        font-weight: 600;
+        margin-bottom: .35rem;
+    }
+
+    .metric-value {
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #0d1b4c;
+        margin-bottom: .35rem;
+    }
+
+    .metric-subtext {
+        font-size: .95rem;
+        font-weight: 500;
+    }
+
+    .bg-soft-blue {
+        background: #e9f1ff;
+        color: #2f6fed;
+    }
+
+    .bg-soft-green {
+        background: #e9fbf2;
+        color: #10b981;
+    }
+
+    .bg-soft-orange {
+        background: #fff2e8;
+        color: #f97316;
+    }
+
+    .bg-soft-purple {
+        background: #f3ecff;
+        color: #7c3aed;
+    }
+
+    .overview-box {
+        background: #f8fafc;
+        border: 1px solid #e9eef5;
+        border-radius: 20px;
+        padding: 1.25rem;
+        height: 100%;
+    }
+
+    .alert-list-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #eef2f7;
+    }
+
+    .alert-icon {
+        min-width: 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .alert-icon.danger {
+        background: #feeceb;
+        color: #dc3545;
+    }
+
+    .alert-icon.warning {
+        background: #fff4db;
+        color: #d97706;
+    }
+
+    .alert-icon.success {
+        background: #e9fbf2;
+        color: #10b981;
+    }
+
+    .schedule-item,
+    .branch-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #eef2f7;
+    }
+</style>

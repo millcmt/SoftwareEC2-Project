@@ -1,0 +1,98 @@
+﻿@*
+    Details View - Software Package
+    --------------------------------
+    This page displays full information
+    about a selected software package.
+*@
+
+@model PrimeSoftSolutions.Models.SoftwarePackage
+
+@{
+    // Set page title
+    ViewData["Title"] = "Package Details";
+}
+
+<div class="card border-0 shadow-sm" style="border-radius:18px;">
+    <div class="card-body p-4">
+
+        <div class="row g-4 align-items-start">
+
+            @* ================= IMAGE SECTION ================= *@
+            <div class="col-lg-4 text-center">
+
+                @* Image container *@
+                <div class="border rounded-4 p-3 bg-light">
+
+                    @* Displays package image.
+                       Uses placeholder if image is missing. *@
+                    <img src="@Url.Content(
+                                                     string.IsNullOrWhiteSpace(Model.Image)
+                                                     ? "~/images/software/placeholder.png"
+                                                     : Model.Image)"
+                         class="img-fluid rounded"
+                         style="max-height:220px; object-fit:contain;"
+                         alt="@Model.Model"
+                         onerror="this.onerror=null;
+                                  this.src='@Url.Content("~/images/software/placeholder.png")';" />
+                </div>
+
+                @* Shows stored image path *@
+                <div class="small text-muted mt-2 text-break">
+                    @Model.Image
+                </div>
+            </div>
+
+            @* ================= DETAILS SECTION ================= *@
+            <div class="col-lg-8">
+
+                @* Section label *@
+                <div class="text-muted small mb-1">SOFTWARE PACKAGE</div>
+
+                @* Brand and Model heading *@
+                <h3 class="fw-bold mb-3">@Model.Brand - @Model.Model</h3>
+
+                @* Manufacture Date *@
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Manufacture Date</div>
+                    <div class="col-sm-8 fw-semibold">
+                        @Model.ManufactureDate.ToString("yyyy-MM-dd")
+                    </div>
+                </div>
+
+                @* Quantity *@
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Quantity Available</div>
+                    <div class="col-sm-8 fw-semibold">
+                        @Model.Quantity
+                    </div>
+                </div>
+
+                @* Price *@
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Price</div>
+                    <div class="col-sm-8 fw-semibold text-success">
+                        @Model.Price.ToString("C")
+                    </div>
+                </div>
+
+                <hr />
+
+                @* Action buttons *@
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-primary">
+                        Edit Package
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Back to List
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

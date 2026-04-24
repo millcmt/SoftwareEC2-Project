@@ -1,0 +1,92 @@
+﻿@model PrimeSoftSolutions.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Checkout</h2>
+
+    <form asp-action="ConfirmOrder" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body">
+                        <h4 class="mb-3">Order Summary</h4>
+
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <div class="d-flex justify-content-between border-bottom py-2">
+                                <div>
+                                    <div class="fw-semibold">@item.SoftwareName</div>
+                                    <small class="text-muted">Qty: @item.Quantity</small>
+                                </div>
+                                <div>$@item.LineTotal.ToString("N2")</div>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between pt-3">
+                            <strong>Subtotal</strong>
+                            <strong>$@Model.Subtotal.ToString("N2")</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <strong>Total</strong>
+                            <strong>$@Model.TotalAmount.ToString("N2")</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body">
+                        <h4 class="mb-3">Shipping Address</h4>
+                        <select asp-for="SelectedShippingAddressId" class="form-select">
+                            <option value="">Select Shipping Address</option>
+                            @foreach (var address in Model.ShippingAddresses)
+                            {
+                                <option value="@address.Id">
+                                    @address.FullName - @address.StreetAddress, @address.City, @address.Parish
+                                </option>
+                            }
+                        </select>
+                        <span asp-validation-for="SelectedShippingAddressId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h4 class="mb-3">Payment Method</h4>
+                        <select asp-for="SelectedPaymentMethodId" class="form-select">
+                            <option value="">Select Payment Method</option>
+                            @foreach (var method in Model.PaymentMethods)
+                            {
+                                <option value="@method.Id">
+                                    @method.Provider ending in @method.LastFourDigits
+                                </option>
+                            }
+                        </select>
+                        <span asp-validation-for="SelectedPaymentMethodId" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h4 class="mb-3">Confirm Purchase</h4>
+                        <p class="text-muted">
+                            Review your order, shipping address, and payment method before confirming purchase.
+                        </p>
+                        <button type="submit" class="btn btn-primary w-100">Confirm Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

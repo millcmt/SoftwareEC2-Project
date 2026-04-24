@@ -1,0 +1,40 @@
+﻿@model PrimeSoftSolutions.Models.SoftwarePackage
+
+@{
+    ViewData["Title"] = "Software Details";
+}
+
+<div class="card border-0 shadow-sm" style="border-radius:18px;">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <img src="@Url.Content(string.IsNullOrWhiteSpace(Model.Image) ? "~/images/software/placeholder.png" : Model.Image)"
+                     class="img-fluid rounded border"
+                     alt="@Model.Model"
+                     onerror="this.onerror=null;this.src='@Url.Content("~/images/software/placeholder.png")';" />
+            </div>
+
+            <div class="col-lg-8">
+                <div class="text-muted small mb-1">@Model.Brand</div>
+                <h3 class="fw-bold mb-3">@Model.Model</h3>
+
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Manufacture Date</div>
+                    <div class="col-sm-8">@Model.ManufactureDate.ToString("yyyy-MM-dd")</div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Available Quantity</div>
+                    <div class="col-sm-8">@Model.Quantity</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Price</div>
+                    <div class="col-sm-8 text-success fw-semibold">@Model.Price.ToString("C")</div>
+                </div>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to Store</a>
+            </div>
+        </div>
+    </div>
+</div>

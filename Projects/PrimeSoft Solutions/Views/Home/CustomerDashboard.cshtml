@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<div class="hero-shell">
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="text-muted small mb-2">CUSTOMER AREA</div>
+            <h1 class="display-6 fw-bold mb-3">Welcome to PrimeSoft Solutions</h1>
+            <p class="text-muted mb-4">
+                Browse available software packages and explore enterprise solutions designed for business and professional use.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="Store" asp-action="Index" class="btn btn-primary btn-lg">
+                    Browse Packages
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="showcase-card">
+                <div class="text-muted small mb-2">CUSTOMER ACCESS</div>
+                <div class="stat-card">
+                    <div class="stat-title">Software Catalog</div>
+                    <div class="stat-sub">View available software packages and product details.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

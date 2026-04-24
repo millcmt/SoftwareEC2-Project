@@ -1,0 +1,104 @@
+﻿@model IEnumerable<PrimeSoftSolutions.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">My Orders</h2>
+        <p class="text-muted mb-0">Track and review your software purchases with ease.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <div class="mb-3">
+                    <i class="bi bi-bag-x" style="font-size: 3rem; color: #94a3b8;"></i>
+                </div>
+                <h4 class="fw-bold mb-2">No Orders Yet</h4>
+                <p class="text-muted mb-4">You have not placed any orders yet. Start exploring our software collection.</p>
+                <a asp-controller="Store" asp-action="Index" class="btn btn-primary px-4 rounded-pill">
+                    Browse Software
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var order in Model)
+            {
+                var badgeClass = "bg-secondary";
+                if (order.OrderStatus == "Pending")
+                {
+                    badgeClass = "bg-warning text-dark";
+                }
+                else if (order.OrderStatus == "Completed")
+                {
+                    badgeClass = "bg-success";
+                }
+                else if (order.OrderStatus == "Cancelled")
+                {
+                    badgeClass = "bg-danger";
+                }
+
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm rounded-4 order-card">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center g-3">
+                                <div class="col-lg-3">
+                                    <div class="d-flex flex-column">
+                                        <span class="text-uppercase small text-muted fw-semibold">Order Number</span>
+                                        <span class="fw-bold fs-5 text-dark">@order.OrderNumber</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2 col-md-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="text-uppercase small text-muted fw-semibold">Date</span>
+                                        <span class="text-dark">@order.CreatedAt.ToString("dd MMM yyyy")</span>
+                                        <small class="text-muted">@order.CreatedAt.ToString("hh:mm tt")</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2 col-md-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="text-uppercase small text-muted fw-semibold">Status</span>
+                                        <span class="badge @badgeClass px-3 py-2 rounded-pill w-auto">@order.OrderStatus</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2 col-md-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="text-uppercase small text-muted fw-semibold">Total</span>
+                                        <span class="fw-bold fs-5 text-primary">$@order.TotalAmount.ToString("N2")</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 text-lg-end">
+                                    <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-outline-primary rounded-pill px-4">
+                                        <i class="bi bi-receipt-cutoff me-2"></i>View Receipt
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .order-card {
+        transition: all 0.25s ease;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08) !important;
+        }
+</style>

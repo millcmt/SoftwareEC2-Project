@@ -1,0 +1,97 @@
+﻿@model BnsBankingApp.ViewModels.TransactionsIndexViewModel
+
+@{
+    ViewData["Title"] = "Transactions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Transactions</h2>
+            <p class="text-muted mb-0">Review recent banking activity across customer accounts.</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-8 col-lg-6">
+                    <label asp-for="SearchTerm" class="form-label fw-semibold"></label>
+                    <input asp-for="SearchTerm" class="form-control rounded-4"
+                           placeholder="Search by customer name or account number" />
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">
+                        <i class="bi bi-search me-2"></i>Search
+                    </button>
+                </div>
+
+                <div class="col-auto">
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                        Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Account Number</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance Before</th>
+                            <th>Balance After</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Transactions.Any())
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center py-5 text-muted">
+                                    No transactions available.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var txn in Model.Transactions)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@txn.TransactionReference</td>
+                                    <td>
+                                        <a asp-controller="Customers" asp-action="Details" asp-route-id="@txn.CustomerId"
+                                           class="text-decoration-none fw-semibold">
+                                            @txn.CustomerName
+                                        </a>
+                                    </td>
+                                    <td>@txn.AccountNumber</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                                            @txn.TransactionType
+                                        </span>
+                                    </td>
+                                    <td class="fw-semibold">$@txn.Amount.ToString("N2")</td>
+                                    <td>$@txn.BalanceBefore.ToString("N2")</td>
+                                    <td class="fw-bold text-success">$@txn.BalanceAfter.ToString("N2")</td>
+                                    <td>@txn.Description</td>
+                                    <td>@txn.CreatedAt.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

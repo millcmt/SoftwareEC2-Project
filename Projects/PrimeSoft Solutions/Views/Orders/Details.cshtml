@@ -1,0 +1,291 @@
+﻿@model PrimeSoftSolutions.ViewModels.OrderDetailsViewModel
+
+@{
+    ViewData["Title"] = "Order Receipt";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Order Receipt</h2>
+            <p class="text-muted mb-0">Review your complete order details and receipt summary.</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="bi bi-arrow-left me-2"></i>Back to Orders
+            </a>
+            <button class="btn btn-primary rounded-pill px-4" onclick="window.print()">
+                <i class="bi bi-printer me-2"></i>Print Receipt
+            </button>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 receipt-card">
+        <div class="card-body p-0">
+
+            <div class="receipt-header p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="logo-box">
+                                <img src="~/images/logo.png" alt="PrimeSoft Solutions Logo" class="img-fluid receipt-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <div class="logo-fallback">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="fw-bold text-dark mb-1">PrimeSoft Solutions</h3>
+                                <p class="mb-1 text-muted">Enterprise Software Distribution</p>
+                                <small class="text-muted">Professional software solutions for modern business needs.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 text-lg-end">
+                        <div class="receipt-title-box">
+                            <div class="small text-uppercase fw-semibold text-muted mb-1">Official Receipt</div>
+                            <div class="fs-4 fw-bold text-primary">@Model.Order.OrderNumber</div>
+                            <div class="text-muted">@Model.Order.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 p-lg-5">
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-4">
+                        <div class="info-panel h-100">
+                            <div class="panel-label">Order Status</div>
+                            @{
+                                var badgeClass = "bg-secondary";
+                                if (Model.Order.OrderStatus == "Pending")
+                                {
+                                    badgeClass = "bg-warning text-dark";
+                                }
+                                else if (Model.Order.OrderStatus == "Completed")
+                                {
+                                    badgeClass = "bg-success";
+                                }
+                                else if (Model.Order.OrderStatus == "Cancelled")
+                                {
+                                    badgeClass = "bg-danger";
+                                }
+                            }
+                            <div class="mt-2">
+                                <span class="badge @badgeClass px-3 py-2 rounded-pill">@Model.Order.OrderStatus</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="info-panel h-100">
+                            <div class="panel-label">Receipt Summary</div>
+                            <div class="mt-2">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Subtotal</span>
+                                    <span class="fw-semibold">$@Model.Order.Subtotal.ToString("N2")</span>
+                                </div>
+                                <div class="d-flex justify-content-between border-top pt-2">
+                                    <span class="fw-bold">Total Paid</span>
+                                    <span class="fw-bold text-primary">$@Model.Order.TotalAmount.ToString("N2")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="info-panel h-100">
+                            <div class="panel-label">Customer Note</div>
+                            <p class="text-muted mb-0 mt-2">
+                                Thank you for choosing PrimeSoft Solutions. This receipt serves as confirmation of your order.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 bg-light-subtle rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Purchased Items</h5>
+
+                        @if (!Model.OrderItems.Any())
+                        {
+                            <div class="alert alert-info mb-0">
+                                No items were found for this order.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0 premium-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Software</th>
+                                            <th class="text-center">Quantity</th>
+                                            <th class="text-end">Unit Price</th>
+                                            <th class="text-end">Line Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.OrderItems)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-semibold text-dark">@item.SoftwareName</div>
+                                                    <small class="text-muted">Software Package ID: @item.SoftwarePackageId</small>
+                                                </td>
+                                                <td class="text-center">@item.Quantity</td>
+                                                <td class="text-end">$@item.UnitPrice.ToString("N2")</td>
+                                                <td class="text-end fw-semibold">$@item.LineTotal.ToString("N2")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" class="text-end fw-bold">Total</td>
+                                            <td class="text-end fw-bold text-primary">$@Model.Order.TotalAmount.ToString("N2")</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="footer-note">
+                            <h6 class="fw-bold mb-2">Support Information</h6>
+                            <p class="text-muted mb-0">
+                                For any issue relating to your order, licensing, or delivery confirmation, please contact PrimeSoft Solutions support.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 text-lg-end">
+                        <div class="footer-note">
+                            <h6 class="fw-bold mb-2">Issued By</h6>
+                            <p class="mb-0 text-dark fw-semibold">PrimeSoft Solutions</p>
+                            <small class="text-muted">Enterprise Software Distribution Platform</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .receipt-card {
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .receipt-header {
+        background: linear-gradient(135deg, #f8fbff 0%, #eaf3ff 100%);
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .logo-box {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+        flex-shrink: 0;
+    }
+
+    .receipt-logo {
+        max-width: 80%;
+        max-height: 80%;
+        object-fit: contain;
+    }
+
+    .logo-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 1.8rem;
+    }
+
+    .receipt-title-box {
+        background: rgba(255,255,255,0.8);
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 18px;
+        padding: 1rem 1.25rem;
+        display: inline-block;
+    }
+
+    .info-panel {
+        background: #ffffff;
+        border: 1px solid #edf2f7;
+        border-radius: 20px;
+        padding: 1.25rem;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+        font-weight: 700;
+    }
+
+    .premium-table thead th {
+        background: #f8fafc;
+        border-bottom: 1px solid #dee2e6;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #475569;
+    }
+
+    .premium-table td,
+    .premium-table th {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .premium-table tbody tr:hover {
+        background: #fcfdff;
+    }
+
+    .footer-note {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 1rem 1.25rem;
+        height: 100%;
+    }
+
+    @@media print {
+        body * {
+            visibility: hidden;
+        }
+
+        .receipt-card, .receipt-card * {
+            visibility: visible;
+        }
+
+        .receipt-card {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .btn, .side-link, nav, header, footer {
+            display: none !important;
+        }
+    }
+</style>
